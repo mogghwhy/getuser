@@ -22,18 +22,17 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.cache/gleam
-          key: gleam-${{ runner.os }}-${{ hashFiles('gleam.toml', 'manifest.toml') }}
+          key: gleam-packages-${{ runner.os }}-${{ hashFiles('gleam.toml', 'manifest.toml') }}
           restore-keys: |
             gleam-packages-${{ runner.os }}-
-      - name: Cache Gleam dependencies and build
+
+      - name: Cache Gleam build
         uses: actions/cache@v6
         with:
-          path: |
-            ~/.cache/gleam
-            build
-          key: gleam-${{ runner.os }}-${{ hashFiles('gleam.toml', 'manifest.toml') }}
+          path: build
+          key: gleam-build-${{ runner.os }}-otp28-gleam1.19.0-${{ hashFiles('gleam.toml', 'manifest.toml', 'src/**/*.gleam', 'test/**/*.gleam') }}
           restore-keys: |
-            gleam-${{ runner.os }}-
+            gleam-build-${{ runner.os }}-otp28-gleam1.19.0-
       - run: gleam deps download
       - run: gleam test
       - run: gleam format --check src test
