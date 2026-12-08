@@ -9,3 +9,9 @@ pub fn format_pair_test() {
   let greeting = internal.format_pair("hello", "world")
   assert greeting == "hello=world"
 }
+
+pub fn format_pair_another_test() {
+  let greeting = internal.format_pair("holla", "mundo")
+  assert greeting == "holla=mundo"
+}
+
