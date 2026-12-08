@@ -1,7 +1,7 @@
 import argv
 import envoy
-import gleam/result
 import gleam/io
+import gleam/result
 
 pub fn main() -> Nil {
   case argv.load().arguments {
