@@ -19,3 +19,8 @@ pub fn format_pair_another2_test() {
   let greeting = internal.format_pair("hallo", "verden")
   assert greeting == "hallo=verden"
 }
+
+pub fn format_pair_another3_test() {
+  let greeting = internal.format_pair("привет", "мир")
+  assert greeting == "привет=мир"
+}
