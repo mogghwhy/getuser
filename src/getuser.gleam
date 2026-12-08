@@ -4,7 +4,10 @@ import gleam/result
 import gleam/io
 
 pub fn main() -> Nil {
-  io.println("Hello from getuser!")
+    case argv.load().arguments {
+        ["get", name] -> get(name)
+        _ -> io.println("Usage: getuser get <name>")
+    }
 }
 
 fn get(name: String) -> Nil {
