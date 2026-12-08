@@ -1,5 +1,6 @@
 import argv
 import envoy
+import getuser/internal
 import gleam/io
 import gleam/result
 
@@ -12,5 +13,5 @@ pub fn main() -> Nil {
 
 fn get(name: String) -> Nil {
   let value = envoy.get(name) |> result.unwrap("")
-  io.println(format_pair(name, value))
+  io.println(internal.format_pair(name, value))
 }
