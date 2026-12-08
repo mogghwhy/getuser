@@ -18,6 +18,13 @@ jobs:
           gleam-version: "1.19.0"
           rebar3-version: "3"
           # elixir-version: "1"
+      - name: Cache Gleam packages
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/gleam
+          key: gleam-${{ runner.os }}-${{ hashFiles('gleam.toml', 'manifest.toml') }}
+          restore-keys: |
+            gleam-packages-${{ runner.os }}-
       - name: Cache Gleam dependencies and build
         uses: actions/cache@v6
         with:
